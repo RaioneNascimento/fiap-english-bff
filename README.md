@@ -24,3 +24,85 @@ Clique com o botão direito em **Copiar Exercício** e abra o link em uma nova a
 Faça checkout para a branch 01-configure-basic-project
 
 [➜ Acesse a branch 01-configure-basic-project](../../tree/01-configure-basic-project)
+
+## Executando a API
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) 18 ou superior (o projeto foi testado com a v22)
+- [Yarn](https://yarnpkg.com/) (há um `yarn.lock` no repositório) ou npm
+
+### Passo a passo
+
+1. Clone o repositório e entre na pasta:
+
+   ```bash
+   git clone https://github.com/RaioneNascimento/fiap-english-bff.git
+   cd fiap-english-bff
+   ```
+
+2. Instale as dependências:
+
+   ```bash
+   yarn install
+   # ou
+   npm install
+   ```
+
+3. Inicie o servidor:
+
+   ```bash
+   yarn start
+   # ou
+   npm start
+   ```
+
+   Para desenvolvimento, com reinício automático a cada alteração:
+
+   ```bash
+   yarn dev
+   # ou
+   npm run dev
+   ```
+
+4. Se tudo deu certo, você verá no terminal:
+
+   ```
+   🤖 Server is running on port 3333
+   ```
+
+### Variáveis de ambiente
+
+| Variável | Padrão | Descrição                  |
+| -------- | ------ | -------------------------- |
+| `PORT`   | `3333` | Porta em que a API escuta. |
+
+Exemplo usando outra porta:
+
+```bash
+PORT=4000 yarn start
+```
+
+### Rotas disponíveis
+
+| Método | Rota               | Descrição                                  |
+| ------ | ------------------ | ------------------------------------------ |
+| GET    | `/`                | Status da API e lista de rotas             |
+| GET    | `/health`          | Health check                               |
+| GET    | `/api/vocabulary`  | Lista de palavras em inglês com descrição e exemplo de uso |
+
+### Testando
+
+Com o servidor rodando, em outro terminal:
+
+```bash
+curl http://localhost:3333/health
+curl http://localhost:3333/api/vocabulary
+```
+
+Ou abra `http://localhost:3333` no navegador. Arquivos estáticos colocados na pasta `public/` também são servidos pela API.
+
+### Problemas comuns
+
+- **`EADDRINUSE`**: a porta já está em uso. Encerre o processo que a ocupa ou rode com outra `PORT`.
+- **`Cannot find module 'express'`**: execute `yarn install` (ou `npm install`) antes de iniciar.
