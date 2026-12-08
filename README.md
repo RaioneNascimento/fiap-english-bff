@@ -91,6 +91,10 @@ PORT=4000 yarn start
 | GET    | `/health`          | Health check                               |
 | GET    | `/api/vocabulary`  | Lista de palavras em inglês com descrição e exemplo de uso |
 
+### CORS
+
+O CORS está liberado para qualquer origem (`Access-Control-Allow-Origin: *`), então qualquer frontend pode consumir a API. Para restringir a um domínio, troque `cors()` em `server.js` por `cors({ origin: "https://seu-dominio.com" })`.
+
 ### Testando
 
 Com o servidor rodando, em outro terminal:

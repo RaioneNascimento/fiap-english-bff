@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const path = require("path");
 const vocabulary = require("./data/vocabulary");
 const app = express();
@@ -6,6 +7,7 @@ const port = process.env.PORT || 3333;
 
 const directory = path.join(__dirname, "public");
 
+app.use(cors());
 app.use(express.static(directory));
 const status = () => ({
   status: "ok",
