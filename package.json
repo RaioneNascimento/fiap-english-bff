@@ -1,0 +1,22 @@
+{
+  "name": "fiap-english-bff",
+  "version": "1.0.0",
+  "description": "fiap english api",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RaioneNascimento/fiap-english-bff.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RaioneNascimento/fiap-english-bff/issues"
+  },
+  "homepage": "https://github.com/RaioneNascimento/fiap-english-bff#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
